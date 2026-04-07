@@ -1,0 +1,276 @@
+body {
+
+  
+  background: var(--background-color);
+  transition: 0.3s;
+  margin: 0;
+  padding: 0;
+
+}
+
+.navig {
+
+padding: 20px 40px;
+background: var(--background-color);
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid rgba(255,255,255,0.1);
+
+}
+
+.titre {
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  color: var(--accent-hover);
+  letter-spacing: 3px;
+}
+
+.menu-personnalise ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-personnalise a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.menu-personnalise a:hover {
+  color: var(--accent-color);
+}
+
+.menu-personnalise a::after {
+  content: "";
+  height: 2px;
+  width: 0;
+  background: var(--accent-color);
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.menu-personnalise a:hover::after {
+  width: 100%;
+}
+
+.hero-section {
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.85));
+}
+
+.block-f {
+  padding: 60px 20px;
+  background: var(--background-color);
+}
+
+.detail-y {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.info-film {
+  background: var(--card-color);
+  padding: 45px;
+  border-radius: 20px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.info-film h2 {
+  font-size: 2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.info-film p {
+  line-height: 1.8;
+  font-size: 1rem;
+  color: var(--text-color);
+  margin-bottom: 15px;
+}
+
+.acteur {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-film a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: var(--accent-color);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.info-film a:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.info-film a.info-realisateur {
+  background: none;
+  color: var(--accent-color);
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  text-decoration: underline;
+  font-style: italic;
+}
+
+.info-film a.info-realisateur:hover {
+  background: none;
+  color: var(--accent-hover);
+  transform: none;
+}
+
+.prix {
+  color: var(--accent-color) !important;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.cube {
+  display: flex;
+  align-items: center;
+}
+
+.mode-soleil-lune {
+  width: 60px;
+  height: 34px;
+  position: relative;
+  display: inline-block;
+}
+
+.mode-soleil-lune input {
+  display: none;
+}
+
+.coulissement {
+  position: absolute;
+  inset: 0;
+  background: var(--slider-bg-color);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.coulissement:before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  left: 4px;
+  bottom: 4px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .coulissement {
+  background: cornflowerblue;
+}
+
+input:checked + .coulissement:before {
+  transform: translateX(26px);
+}
+
+.coulissement:after  {
+
+content: "🌞";
+position: absolute;
+left: 4px;
+top: 46%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+input:checked + .coulissement:after {
+content: "🌛";
+  left: 31px;
+  top: 16px;
+}
+
+[mode-theme="nuit"] {
+  --background-color: #0b0b0b;
+  --card-color: #1d1d1d;
+  --text-color: #eee;
+  --slider-bg-color: grey;
+  --accent-color: cornflowerblue;
+  --accent-hover: rgb(7, 54, 141);
+}
+
+[mode-theme="jour"] {
+  --background-color: #fff8f0;
+  --card-color: #fdf3e7;
+  --text-color: #5a2e08;
+  --slider-bg-color: #e8c99a;
+  --accent-color: #c1591a;
+  --accent-hover: #7a3b0e;
+}
+
+@media (max-width: 768px) {
+.navig {
+  flex-direction: column;
+  gap: 15px;
+}
+.menu-personnalise ul {
+  flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+.hero-section {
+      height: 280px;
+}
+
+  .info-film {
+    padding: 25px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  
+  
+  
+.navig {
+ flex-wrap: wrap;
+   gap: 10px;
+    padding: 15px 20px;
+  }
+
+.menu-personnalise ul {
+    gap: 15px;
+  }
+
+.menu-personnalise a  {
+   
+  
+  font-size: 12px;
+  }
+}

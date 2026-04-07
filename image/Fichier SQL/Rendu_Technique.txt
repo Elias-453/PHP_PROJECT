@@ -1,0 +1,167 @@
+INTRODUCTION :
+
+Projet PHP et SQL en créant un site de cinéma que j'ai nommé YARHEINS FILMS .
+
+YARHEINS FILMS c'est un site web de vente de films en ligne ou les utilisateurs peuvent parcourir un catalogue de films divisé en 2 parties : catégorie Action ou catégorie Drame,
+ils peuvent  rechercher le titre ou réalisateur ou meme acteur d un film via la barre de recherche , les ajouter à un panier et les acheter.
+ Il y a aussi un espace profil pour voir  son pseudo et le mail avec laquelle ils sont connecte et aussi ses achats validés grace au panier et enfin ils peuvent  changer de mot de passe.
+ Le design a été personnalisé j ai utilise du javascript seulement pour le desgin donc un scroll ou il y a des film extrait d'une API et aussi un mode nuit et jour pour m entrainer à
+ ameliorer mon niveau en design (je me suis inspire d un youtubeur pour pour le toggle css @mzcode01 et je l ai adpate a mon projet).
+Le site est responsive pour tout les ecran .
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Comment Lancer le Projet 
+  
+Donc deja j ai utilisé WAMP mais seulement pour acceder au phpmyadmin c tout .
+
+Dans celui ci je met en place mes table et colonnes SQL pour le projet donc je cree ma base de donne nomme php_projet tout mes code pour se connecter a mon phpadmin sont dans le configsql.php
+ ou y a explicitement mon mot de passe : MySQLyanisnour789456!     et l identifiant qui est : root .
+
+puis j ai importer tout la base de donne sur les film dans mon fichier film.sql tout information a été extrait d une API .
+
+Puis si je veux ouvrir un fichier comme index.php (page introductive ) je vais dans le terminal visualstudio attribué a cet page et je met:  php -S localhost:8000 .
+
+La je peux naviguer sur mon site .
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+PAGES DU SITE CINEMATIQUE
+
+index.php — page d'accueil avec présentation, galerie de films défilante via l'API TMDB, grille des films disponibles et barre de recherche.
+
+film.php — page catégorie (action ou drama), affiche les films filtrés avec galerie défilante.
+
+descriptionfilm.php — quand on clique sur l image de la carte d un film , on obtient une page détail d'un film avec image, titre, réalisateur, acteurs, prix et bouton panier.
+
+realisateur.php — dans la page descriptionfilm.php il y a la realisateur de mentionner on clique dessus 
+et on obtient la page realisateur.php qui affiche tous les films d'un réalisateur spécifique.
+
+barrerecherche.php — résultats de recherche par titre, réalisateur ou acteur.
+
+cart.php — panier avec les film choisi par l utilisateur et  avec possibilité de vidage complet et validation d'achat qui ammene a la page profil.php.
+
+profil.php — espace utilisateur avec son pseudo et email utilisé affiche et avec historique des achats et formulaire de changement de mot de passe
+
+login.php — connexion de l'utilisatteur 
+
+inscription.php — formulaire d'inscription
+
+traitement.php — traitement de l'inscription avec validation et insertion en base
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Sécurité
+
+Pour la sécurité j'ai essayé de couvrir les trucs les plus importants.
+
+
+Injections SQL :
+
+ j'utilise des requêtes préparées avec PDO partout où il y a des données qui viennent de l'utilisateur.
+ Concrètement ça veut dire que les variables ne sont jamais collées directement dans la requête SQL, ce qui empêche quelqu'un de manipuler la base de données.
+
+
+Failles XSS :
+
+ tout ce qui s'affiche dans le HTML passe par htmlspecialchars(). Si un utilisateur a rentré des balises HTML ou du JavaScript quelque part, 
+ça s'affichera comme du texte brut et pas comme du code.
+
+
+Mots de passe :
+
+ je stocke jamais le mot de passe en clair. À l'inscription il est hashé avec password_hash() avant d'aller en base. 
+À la connexion j'utilise password_verify() pour comparer sans jamais dehasher.
+
+
+l'URL : 
+quand je récupère un id depuis l'URL je le force en entier avec (int). 
+ Comme ça si quelqu'un modifie l'URL manuellement avec du texte ou autre chose ça ne peut pas faire de dégât.
+
+
+Email : 
+à l'inscription je vérifie que le format de l'email est correct avec filter_var() avant d'insérer quoi que ce soit en base.
+
+
+Pages privées : 
+
+le panier et le profil vérifient en haut de page que l'utilisateur est connecté grâce à la session. Si c'est pas le cas il est renvoyé sur le login.
+
+
+Catégories : 
+
+sur la page film.php je vérifie que la valeur dans l'URL est bien "action" ou "drama" avec in_array(). Toute autre valeur redirige vers l'accueil.
+
+
+
+
+isset() : j'utilise isset() pour vérifier qu'une variable ou qu'un paramètre existe avant de l'utiliser. 
+Par exemple avant de traiter un formulaire je vérifie que $_POST contient bien les données attendues,
+ et avant de traiter une action dans l'URL je vérifie que le paramètre $_GET existe.
+ Ça évite des erreurs PHP et des comportements inattendus si quelqu'un arrive sur la page sans passer par le chemin normal.
+
+
+
+
+urlencode() : 
+
+sur la page description j' encode le nom du réalisateur dans l'URL avant de le passer à realisateur.php.
+ Ça évite que des caractères spéciaux comme les espaces ou les apostrophes cassent le lien.
+
+
+
+password_verify() avec vérification du pseudo :
+
+ sur la page profil pour changer le mot de passe je vérifies à la fois que l'ancien mot de passe est correct
+et que le pseudo correspond à l'utilisateur en session. donc c une Double vérification.
+
+
+session_destroy() :
+
+ à la déconnexion tu détruis complètement la session, ce qui empêche quelqu'un de récupérer une session active après que l'utilisateur se soit déconnecté.
+
+
+number_format() :
+
+ pour les prix, même si c'est pas de la sécurité pure, ça évite d'afficher des valeurs numériques inattendues qui pourraient venir de la base.
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+BASE DE DONNEE
+
+Pour résumer rapidement tout se passe dans mon fichier base.sql .
+
+
+
+La base s'appelle php_project et contient 4 tables.
+
+Table utilisateur :
+
+C'est là qu'on stocke tous les comptes. Chaque utilisateur a un "id" qui s'incrémente automatiquement, un "username" pour son pseudo, son "nom" et "prenom",
+ un "email" qui doit être unique sinon l'inscription échoue, un "password" qui est hashé donc jamais en clair, et un "created_at" qui enregistre automatiquement la date d'inscription.
+
+
+Table film :
+
+Elle contient tout le catalogue. Le "title" c'est le titre du film, "director" le réalisateur, "actors" les acteurs sous forme de texte, "price" le prix avec deux décimales,
+ "category" qui vaut soit action soit drama, "image" qui stocke le chemin de l'affiche récupérée depuis l'API TMDB, et "description" pour le résumé d un film.
+*
+
+Table carte :
+
+C'est le panier en cours. Elle fait juste le lien entre un "user_id" et un "movie_id" — quand un utilisateur ajoute un film au panier une ligne est insérée, 
+quand il le supprime la ligne est effacée. Quand il valide l'achat toutes ses lignes sont supprimées.
+
+
+Table historique_panier_achat :
+
+Elle garde une trace de tous les achats validés. Même principe que la carte "user_id" et "movie_id" mais avec en plus un "purchased_at" qui enregistre la date et l'heure de l'achat.
+ C'est ce qui alimente la page profil.
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

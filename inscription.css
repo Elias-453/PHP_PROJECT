@@ -1,0 +1,191 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url(https://wallpaperaccess.com/full/3967998.jpg) no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.log {
+
+
+  width: 480px;
+  padding: 50px 40px;
+  background: rgba(10, 10, 20, 0.75);
+
+  backdrop-filter: blur(10px);
+
+  color: #f7f4ff;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  border: 1px solid rgba(79, 195, 247, 0.2);
+}
+
+.log h1 {
+
+
+  color: #4fc2f7a5;
+  text-align: center;
+  font-size: 26px;
+
+  margin-bottom: 30px;
+  font-family: 'Playfair Display', serif;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.log .contenu {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+  width: 90%;
+}
+
+.contenu label {
+  color: #4fc3f7;
+  font-size: 13px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+
+}
+
+.contenu input {
+  height: 48px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  outline: none;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #ffffff;
+  padding: 0 18px;
+  transition: 0.3s;
+  animation: lumiere 2s ease-in-out infinite alternate;
+}
+
+.contenu input::placeholder {
+  color: #666;
+}
+
+@keyframes lumiere {
+  from {
+    
+    box-shadow: 0 0 4px rgba(79, 195, 247, 0.2);
+  
+  }
+  to   { 
+    
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.6); 
+  
+  }
+}
+
+.contenu input:focus {
+  border-color: #4fc3f7;
+  background: rgba(79, 195, 247, 0.08);
+  box-shadow: 0 0 16px rgba(79, 195, 247, 0.8);
+}
+
+.log .souvenir {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  font-size: 13px;
+  margin: 15px 0;
+  color: #aaa;
+  flex-wrap: wrap;
+}
+
+.souvenir label input {
+  accent-color: #4fc3f7;
+  margin-right: 8px;
+ 
+}
+
+.souvenir a {
+  color: #4fc3f7;
+  text-decoration: none;
+}
+
+.souvenir a:hover {
+  text-decoration: underline;
+}
+
+.log .yan {
+  width: 90%;
+  height: 48px;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  font-weight: bold;
+  background: #4fc3f7;
+  color: #0a0a1a;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.log .yan:hover {
+  background: #0288d1;
+  color: white;
+}
+
+.log p {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.log p a {
+  color: #4fc3f7;
+  text-decoration: none;
+}
+
+.log p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+
+  .log {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .contenu {
+    width: 100%;
+  }
+
+  .log .yan {
+    width: 100%;
+    
+  }
+}
